@@ -1,6 +1,6 @@
 {% set python_min = "3.11" %}
 {% set name = "empymod" %}
-{% set version = "2.6.1" %}
+{% set version = "2.6.2" %}
 
 package:
   name: {{ name|lower }}
@@ -8,7 +8,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: 47571a60862d58d3562247efbcb232c044871540433a0eb181dd09a219482acf
+  sha256: bbeb82bcac897e777c254fa03fbab3d69bb826d986e719c6c79bd1882d981254
 
 build:
   noarch: python
