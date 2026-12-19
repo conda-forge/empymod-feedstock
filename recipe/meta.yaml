@@ -1,6 +1,6 @@
-{% set python_min = "3.11" %}
+{% set python_min = "3.12" %}
 {% set name = "empymod" %}
-{% set version = "2.6.1" %}
+{% set version = "2.6.2" %}
 
 package:
   name: {{ name|lower }}
@@ -8,7 +8,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: 47571a60862d58d3562247efbcb232c044871540433a0eb181dd09a219482acf
+  sha256: bbeb82bcac897e777c254fa03fbab3d69bb826d986e719c6c79bd1882d981254
 
 build:
   noarch: python
@@ -21,8 +21,8 @@ requirements:
   host:
     - pip
     - python {{ python_min }}
-    - setuptools
-    - setuptools_scm
+    - setuptools >=77
+    - setuptools_scm >=8
   run:
     - python >={{ python_min }}
     - numpy >=2.0.0
@@ -42,7 +42,9 @@ about:
   home: https://emsig.xyz
   license: Apache-2.0
   license_family: APACHE
-  license_file: LICENSE
+  license_file:
+    - LICENSE
+    - NOTICE
   summary: Open-source full 3D electromagnetic modeller for 1D VTI media
   description: |
     The electromagnetic modeller empymod can model electric or magnetic
